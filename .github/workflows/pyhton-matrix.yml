@@ -1,0 +1,19 @@
+name: Pyhton lint
+
+on:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.12"]
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+      - name: setup python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          pyhton-version: ${{ matrix.python-version }}
