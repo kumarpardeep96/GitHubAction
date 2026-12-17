@@ -22,6 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: say hello to users
-        run: echo "Hello User"
+        run: echo "Hello User for enviroment ${{ inputs.environment }}"
       - name: say hello to username
         run: echo "Hello $USER"
