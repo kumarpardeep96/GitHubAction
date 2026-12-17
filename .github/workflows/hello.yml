@@ -4,10 +4,16 @@ name: Hello
 # runs on an automatic trigger, whenever change is pushed to branch
 on:
   workflow_dispatch: 
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    inputs:
+      environment:
+        description: Select target environment
+        required: true
+        default: dev
+        type: choice
+        options:
+          - dev
+          - test
+          - prod
 
 jobs:
 
