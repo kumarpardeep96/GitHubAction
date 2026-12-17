@@ -1,0 +1,21 @@
+# This is workflow name
+name: Hello
+
+# runs on an automatic trigger, whenever change is pushed to branch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+
+# This is name of the Job
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: say hello to users
+        run: echo "Hello User"
+      - name: say hello to username
+        run: echo "Hello $USER"
