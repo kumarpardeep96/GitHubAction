@@ -1,0 +1,28 @@
+name: Deploy static Site
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout Repo
+        uses: actions/checkout@v5
+      - name: Setup Github Pages Configuration
+        id: pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload Artifacts
+        uses: actions/upload-pages-artifacts@v5
+        with:
+          path: "."
+
+      - name: Deploy to github pages
+        id: deployment
+        uses: actions/deploy-pages@v5
