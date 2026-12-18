@@ -1,0 +1,25 @@
+name: DevSecOps End to End Pipeline
+on:
+  push:
+    branches: [main]
+jobs:
+# CI ( Continuos Integration with Security Scanning)
+  code-quality:
+    uses: ./.github/workflows/code-quality.yml
+  secrets-scan:
+    uses: ./.github/workflows/secrets-scan.yml
+  dependency-scan:
+    uses: ./.github/workflows/dependency-scan.yml
+  build:
+    needs: [code-quality, secrets-scan, dependency-scan]
+    uses: ./.github/workflows/docker-build-push.yml
+    secrets: inherit
+  trivy:
+    needs: [build]
+    uses: ./.github/workflows/image-scan.yml
+    secrets: inherit
+# CD (Deploy to server)
+  deploy:
+    needs: [trivy]
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
