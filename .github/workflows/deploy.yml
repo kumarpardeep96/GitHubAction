@@ -1,0 +1,10 @@
+name: deploy docker
+on:
+  workflow_call:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    env:
+      DOCKERHUB_USER: ${{vars.DOCKERHUB_USER }}
+      DOCKER_TAG: ${{ github.sha }}
