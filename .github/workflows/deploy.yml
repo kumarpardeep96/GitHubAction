@@ -8,3 +8,12 @@ jobs:
     env:
       DOCKERHUB_USER: ${{vars.DOCKERHUB_USER }}
       DOCKER_TAG: ${{ github.sha }}
+    steps:
+      - name: code checkout
+        uses: actions/checkout@v4
+      - name: deploy throght docker compose
+        uses: docker/setup-docker-compose@v2
+        with:
+          version: latest
+      - name: Run the docker compose
+        run: docker compose down && docker compose up -d --build --force-recreate --pull always
